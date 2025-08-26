@@ -1,0 +1,16 @@
+stages:
+  - test
+
+test:
+  stage: test
+  image: python:3.9
+  before_script:
+    - apt-get update
+    - apt-get install -y python3-pygame
+    - pip install pygame
+  script:
+    - echo "Running tests..."
+    - pip install -r requirements.txt
+    - python -m pytest core/test_animal_manager.py
+  only:
+    - master 
